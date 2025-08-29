@@ -1,0 +1,67 @@
+{
+  "family": "sns-app-dev",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "taskRoleArn": "arn:aws:iam::709588767777:role/sns-app-dev-task-execution",
+  "executionRoleArn": "arn:aws:iam::709588767777:role/sns-app-dev-task-execution",
+  "networkMode": "awsvpc",
+  "containerDefinitions": [
+    {
+      "name": "php-fpm",
+      "image": "{CI_OVERRIDE}",
+      "environment": [
+        {
+          "name": "APP_ENV",
+          "value": "development"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "APP_KEY",
+          "valueFrom": "/sns-app/dev/APP_KEY"
+        },
+        {
+          "name": "DB_HOST",
+          "valueFrom": "/sns-app/dev/DB_HOST"
+        },
+        {
+          "name": "DB_USERNAME",
+          "valueFrom": "/sns-app/dev/DB_USERNAME"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "/sns-app/dev/DB_PASSWORD"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-region": "ap-northeast-1",
+          "awslogs-group": "/sns-app/ecs",
+          "awslogs-stream-prefix": "dev"
+        }
+      }
+    },
+    {
+      "name": "nginx",
+      "image": "{CI_OVERRIDE}",
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "hostPort": 80
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-region": "ap-northeast-1",
+          "awslogs-group": "/sns-app/ecs",
+          "awslogs-stream-prefix": "dev"
+        }
+      }
+    }
+  ]
+}

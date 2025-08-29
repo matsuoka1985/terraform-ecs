@@ -1,0 +1,7 @@
+env="dev"
+app_name="sns-app"
+app_domain="smatsuoka.click"
+app_key="base64:D4Nqy2KwJBUXJv8+oRHv40lgF2xRzE8CDgdT2nlvf8U="
+db_name="db"
+db_username="laravel_user"
+db_password="password"
